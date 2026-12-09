@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Maya Trigonometri Dasar – Matematika Kelas 10</title>
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--teal:#13a89e;--tealL:#d9f4f1;--yel:#ffc233;--org:#ff7a45;--bg:#f2f7fb;--ink:#14243b;--red:#e5484d;--grn:#2fb36d}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,#0f6b6b);color:#fff;padding:22px 16px 0}
+.wrap{max-width:980px;margin:auto}
+h1{font-size:clamp(1.4rem,4vw,2.1rem)}
+h1 span{color:var(--yel)}
+header p{opacity:.85;margin:4px 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav button{flex:1;min-width:130px;padding:12px 10px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--navy)}
+nav button:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+section{display:none}section.on{display:block}
+h2{color:var(--navy);margin-bottom:12px;font-size:1.5rem}
+h3{color:var(--navy2);margin:14px 0 6px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(11,37,69,.08);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.goal{display:flex;gap:12px;align-items:flex-start;border-left:6px solid var(--teal)}
+.goal:nth-child(2){border-color:var(--yel)}.goal:nth-child(3){border-color:var(--org)}
+.ico{font-size:2rem}
+.pill{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;border-radius:8px;padding:2px 10px}
+table{border-collapse:collapse;width:100%;text-align:center}
+th{background:var(--navy);color:#fff}th,td{padding:8px;border:1px solid #cfdceb}
+tr:nth-child(even) td{background:#f4f9fd}
+.lab{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+svg{width:100%;height:auto;background:#fbfeff;border-radius:12px;border:1px solid #d5e5f2}
+label{font-weight:700;display:block;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.val{background:var(--tealL);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:.95rem}
+.val b{color:var(--navy)}
+.btn{background:var(--org);color:#fff;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #c75a2c}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:var(--teal);box-shadow:0 4px 0 #0c7d75}
+.hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
+.bar{height:10px;background:#d5e5f2;border-radius:6px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yel));width:0;transition:width .4s}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:2px solid #cfdceb;border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal);background:var(--tealL)}
+.opt.ok{background:#d8f5e5;border-color:var(--grn)}
+.opt.no{background:#fde0e1;border-color:var(--red);animation:shake .4s}
+.pop{animation:pop .5s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{40%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(47,179,109,.3)}}
+.exp{display:none;margin-top:10px;padding:12px;border-radius:12px;background:#fff8e1;border-left:6px solid var(--yel)}
+.center{text-align:center}
+.stars{font-size:3rem;letter-spacing:6px}
+.big{font-size:3rem;font-weight:800;color:var(--navy)}
+.emo{display:flex;gap:8px;flex-wrap:wrap}
+.emo button{font-size:2rem;background:#fff;border:2px solid #cfdceb;border-radius:14px;padding:6px 12px;cursor:pointer}
+.emo button.on{border-color:var(--org);background:#fff1ea;transform:scale(1.1)}
+.emo small{display:block;font-size:.7rem}
+textarea,input[type=text]{width:100%;padding:10px;border:2px solid #cfdceb;border-radius:10px;font:inherit}
+.chk label{font-weight:400;margin:4px 0}
+#kartu{display:none;border:3px solid var(--navy);background:linear-gradient(160deg,#fff,var(--tealL))}
+#kartu h3{margin-top:0}
+@media print{header,nav,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Lab Maya <span>Trigonometri</span> Dasar</h1>
+<p>Matematika Wajib • Kelas 10 • Perbandingan Trigonometri &amp; Sudut Istimewa</p>
+<nav id="nav">
+<button class="on" data-t="tujuan">🎯 Tujuan</button>
+<button data-t="materi">🔬 Materi Ajar</button>
+<button data-t="latihan">🎮 Latihan Soal</button>
+<button data-t="refleksi">📝 Refleksi</button>
+</nav></div></header>
+<main>
+
+<section id="tujuan" class="on">
+<h2>Tujuan Pembelajaran</h2>
+<p style="margin-bottom:14px">Setelah belajar dan bermain di sini, kamu akan mampu:</p>
+<div class="grid">
+<div class="card goal"><div class="ico">📐</div><div><b>Memahami sisi segitiga siku-siku</b><br>Mengenali sisi depan, samping, dan miring terhadap sebuah sudut.</div></div>
+<div class="card goal"><div class="ico">🧮</div><div><b>Menentukan enam perbandingan</b><br>Menghitung nilai sin, cos, tan, csc, sec, dan cot dari panjang sisi.</div></div>
+<div class="card goal"><div class="ico">⭐</div><div><b>Menguasai sudut istimewa</b><br>Mengingat nilai trigonometri untuk 0°, 30°, 45°, 60°, dan 90°.</div></div>
+<div class="card goal"><div class="ico">🏗️</div><div><b>Menerapkan pada masalah nyata</b><br>Menghitung tinggi gedung atau tiang dari sudut elevasi.</div></div>
+</div>
+<div class="card center"><b>Alur belajar:</b> Tujuan → Materi &amp; Lab Maya → Latihan Soal → Refleksi<br><br><button class="btn" onclick="go('materi')">Mulai belajar</button></div>
+</section>
+
+<section id="materi">
+<h2>Materi Ajar</h2>
+<div class="card">
+<h3>1. Sisi-sisi segitiga siku-siku</h3>
+<p>Perhatikan sudut θ. <b>Sisi depan</b> berhadapan dengan θ, <b>sisi samping</b> menempel pada θ (selain sisi miring), dan <b>sisi miring</b> adalah sisi terpanjang, di depan sudut 90°.</p>
+<h3>2. Tiga perbandingan utama: SinDemi, CosSami, TanDesa</h3>
+<p><span class="pill">Sin = Depan / Miring</span> <span class="pill">Cos = Samping / Miring</span> <span class="pill">Tan = Depan / Samping</span></p>
+<p style="margin-top:8px">Kebalikannya: <b>csc θ = 1/sin θ</b>, <b>sec θ = 1/cos θ</b>, <b>cot θ = 1/tan θ</b>.</p>
+</div>
+
+<div class="card"><h3>🔬 Lab Maya: Ubah segitiganya!</h3>
+<div class="lab"><div>
+<svg viewBox="0 0 420 320" id="svgT" aria-label="Segitiga siku-siku"></svg>
+<label>Sudut θ: <b id="aV">40</b>°</label><input type="range" id="ang" min="15" max="75" value="40">
+<label>Panjang sisi miring: <b id="hV">10</b> satuan</label><input type="range" id="hyp" min="4" max="12" step="0.5" value="10">
+</div><div id="out"></div></div></div>
+
+<div class="card"><h3>3. Tabel sudut istimewa</h3>
+<div style="overflow-x:auto"><table>
+<tr><th>Sudut</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+<tr><th>sin</th><td>0</td><td>½</td><td>½√2</td><td>½√3</td><td>1</td></tr>
+<tr><th>cos</th><td>1</td><td>½√3</td><td>½√2</td><td>½</td><td>0</td></tr>
+<tr><th>tan</th><td>0</td><td>⅓√3</td><td>1</td><td>√3</td><td>tak terdefinisi</td></tr>
+</table></div>
+<p style="margin-top:8px">💡 Trik: nilai sin naik dari 0 ke 1, sedangkan cos turun dari 1 ke 0.</p></div>
+
+<div class="card"><h3>4. Dalam kehidupan nyata: tinggi tiang bendera</h3>
+<p>Kamu berdiri 10 m dari tiang. Mata setinggi 1,5 m melihat puncak tiang dengan sudut elevasi θ. Tinggi tiang = 10 × tan θ + 1,5.</p>
+<svg viewBox="0 0 420 200" id="svgF" style="margin-top:8px"></svg>
+<label>Sudut elevasi: <b id="eV">35</b>°</label><input type="range" id="el" min="10" max="70" value="35">
+<div class="val" id="fOut"></div></div>
+<div class="center"><button class="btn alt" onclick="go('latihan')">Siap main kuis 🎮</button></div>
+</section>
+
+<section id="latihan">
+<h2>Latihan Soal</h2>
+<div id="game"></div>
+</section>
+
+<section id="refleksi">
+<h2>Refleksi Pembelajaran</h2>
+<div class="card noprint">
+<label style="margin-top:0">Nama kamu</label><input type="text" id="nm" placeholder="Tulis namamu">
+<label>Seberapa paham kamu sekarang?</label>
+<div class="emo" id="emo"></div>
+<label>Materi yang sudah kamu kuasai</label>
+<div class="chk" id="chk"></div>
+<label>Hal baru yang kupelajari</label><textarea id="baru" rows="2"></textarea>
+<label>Kesulitan yang kualami</label><textarea id="sulit" rows="2"></textarea>
+<p style="margin-top:12px"><button class="btn" onclick="rangkum()">Simpan / Cetak Ringkasan Refleksi</button></p>
+</div>
+<div class="card" id="kartu"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)}
+$('nav').onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+
+/* ===== Lab Maya ===== */
+const f=(x,n=2)=>x.toFixed(n).replace('.',',');
+function lab(){
+const a=+$('ang').value,h=+$('hyp').value,r=a*Math.PI/180;
+$('aV').textContent=a;$('hV').textContent=f(h,1).replace(',0','');
+const d=h*Math.sin(r),s=h*Math.cos(r),k=22,ox=40,oy=290;
+const x2=ox+s*k,y2=oy-d*k;
+$('svgT').innerHTML=`<polygon points="${ox},${oy} ${x2},${oy} ${x2},${y2}" fill="#d9f4f1" stroke="#0b2545" stroke-width="3"/>
+<path d="M${x2-14},${oy} v-14 h14" fill="none" stroke="#0b2545" stroke-width="2"/>
+<path d="M${ox+40},${oy} A40 40 0 0 0 ${ox+40*Math.cos(r)},${oy-40*Math.sin(r)}" fill="#ffc233" stroke="#ff7a45" stroke-width="2"/>
+<text x="${ox+46}" y="${oy-8}" font-size="16" font-weight="700" fill="#b44a1c">θ</text>
+<text x="${(ox+x2)/2}" y="${oy+22}" text-anchor="middle" font-size="15" fill="#13315c">Samping = ${f(s)}</text>
+<text x="${x2+8}" y="${(oy+y2)/2}" font-size="15" fill="#13315c">Depan = ${f(d)}</text>
+<text x="${(ox+x2)/2-14}" y="${(oy+y2)/2-10}" text-anchor="end" font-size="15" font-weight="700" fill="#ff7a45" transform="rotate(${-a} ${(ox+x2)/2-14} ${(oy+y2)/2-10})">Miring = ${f(h,1).replace(',0','')}</text>`;
+const sn=d/h,cs=s/h,tn=d/s;
+$('out').innerHTML=`<div class="val">Sisi depan = h·sin θ = <b>${f(d)}</b><br>Sisi samping = h·cos θ = <b>${f(s)}</b></div>
+<div class="val"><b>sin ${a}°</b> = depan/miring = ${f(d)}/${f(h)} = <b>${f(sn,3)}</b></div>
+<div class="val"><b>cos ${a}°</b> = samping/miring = ${f(s)}/${f(h)} = <b>${f(cs,3)}</b></div>
+<div class="val"><b>tan ${a}°</b> = depan/samping = ${f(d)}/${f(s)} = <b>${f(tn,3)}</b></div>
+<div class="val">csc = ${f(1/sn,3)} • sec = ${f(1/cs,3)} • cot = ${f(1/tn,3)}</div>
+<p style="font-size:.9rem">🔎 Coba ubah panjang sisi miring: nilai sin, cos, dan tan tetap sama. Ia hanya bergantung pada sudut!</p>`}
+function flag(){
+const a=+$('el').value,H=10*Math.tan(a*Math.PI/180)+1.5;$('eV').textContent=a;
+const sc=Math.min(1,150/H)*12,px=60,gy=180,tx=px+10*Math.min(1,150/H)*12*0+250,eyeY=gy-1.5*sc,topY=gy-H*sc;
+$('svgF').innerHTML=`<line x1="10" y1="${gy}" x2="410" y2="${gy}" stroke="#13a89e" stroke-width="4"/>
+<circle cx="${px}" cy="${eyeY-10}" r="8" fill="#ffc233" stroke="#0b2545" stroke-width="2"/><line x1="${px}" y1="${eyeY-2}" x2="${px}" y2="${gy}" stroke="#0b2545" stroke-width="4"/>
+<line x1="${tx}" y1="${gy}" x2="${tx}" y2="${topY}" stroke="#0b2545" stroke-width="5"/><polygon points="${tx},${topY} ${tx+34},${topY+8} ${tx},${topY+16}" fill="#e5484d"/>
+<line x1="${px}" y1="${eyeY}" x2="${tx}" y2="${topY}" stroke="#ff7a45" stroke-width="2" stroke-dasharray="6"/>
+<text x="${(px+tx)/2}" y="${gy+16}" text-anchor="middle" font-size="13">10 m</text>`;
+$('fOut').innerHTML=`Tinggi tiang = 10 × tan ${a}° + 1,5 = 10 × ${f(Math.tan(a*Math.PI/180),3)} + 1,5 = <b>${f(H)} m</b>`}
+$('ang').oninput=$('hyp').oninput=lab;$('el').oninput=flag;lab();flag();
+
+/* ===== Kuis ===== */
+const Q=[
+["Pada segitiga siku-siku, sisi depan sudut θ = 3 cm dan sisi miring = 5 cm. Berapa sin θ?",["3/5","4/5","3/4","5/3"],0,"sin θ = depan/miring = 3/5."],
+["Nilai cos 60° adalah …",["½√3","½","1","½√2"],1,"Dari tabel sudut istimewa, cos 60° = ½."],
+["Nilai tan 45° adalah …",["0","½","1","√3"],2,"Pada 45°, sisi depan sama panjang dengan sisi samping, sehingga tan 45° = 1."],
+["Sisi depan = 5 dan sisi samping = 12. Berapa tan θ?",["5/13","12/5","5/12","12/13"],2,"tan θ = depan/samping = 5/12."],
+["Nilai sin 30° + cos 60° adalah …",["½","1","√3","0"],1,"sin 30° = ½ dan cos 60° = ½, jadi jumlahnya 1."],
+["Jika sin θ = 3/5, maka csc θ = …",["3/5","5/4","4/3","5/3"],3,"csc adalah kebalikan sin, jadi csc θ = 5/3."],
+["Anto berdiri 8 m dari tiang. Sudut elevasi puncak tiang 45°. Abaikan tinggi mata. Tinggi tiang = …",["4 m","8 m","8√3 m","16 m"],1,"Tinggi = 8 × tan 45° = 8 × 1 = 8 m."],
+["Nilai sec 60° adalah …",["2","½","√3","2/3√3"],0,"sec 60° = 1/cos 60° = 1/½ = 2."],
+["Tangga 10 m bersandar pada dinding dan membentuk sudut 60° dengan tanah. Tinggi ujung tangga dari tanah = …",["5 m","5√2 m","5√3 m","10√3 m"],2,"Tinggi = 10 × sin 60° = 10 × ½√3 = 5√3 m."],
+["Nilai cot 30° adalah …",["√3","⅓√3","½","1"],0,"cot 30° = 1/tan 30° = 1/(⅓√3) = √3."]];
+let i,sc,hp,ans;let lastScore=null;
+function start(){i=0;sc=0;hp=3;ans=false;show()}
+function hearts(){return '❤️'.repeat(hp)+'🖤'.repeat(3-hp)}
+function show(){
+if(hp<=0||i>=Q.length)return end();
+const q=Q[i];
+$('game').innerHTML=`<div class="card"><div class="hud"><span>Soal ${i+1}/10</span><span>⭐ Skor: ${sc}</span><span id="hr">${hearts()}</span></div>
+<div class="bar"><i style="width:${i*10}%"></i></div>
+<div class="q">${q[0]}</div>
+${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}
+<div class="exp" id="exp"></div>
+<p class="center" style="margin-top:12px"><button class="btn" id="nx" style="display:none">${i==9?'Lihat hasil':'Soal berikutnya'}</button></p></div>`;
+ans=false;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+$('nx').onclick=()=>{i++;show()}}
+function pick(j){
+if(ans)return;ans=true;const q=Q[i],bs=document.querySelectorAll('.opt'),ok=j==q[2];
+bs.forEach(b=>b.disabled=true);bs[q[2]].classList.add('ok');
+if(ok){sc+=10;bs[j].classList.add('pop')}else{bs[j].classList.add('no');hp--;$('hr').textContent=hearts()}
+const e=$('exp');e.style.display='block';e.innerHTML=(ok?'✅ <b>Benar! +10 poin.</b> ':'❌ <b>Belum tepat. Nyawa berkurang.</b> ')+'<br>'+q[3];
+$('nx').style.display='inline-block';
+if(hp<=0)$('nx').textContent='Lihat hasil';
+if(hp<=0)$('nx').onclick=end}
+function end(){
+lastScore=sc;const st=sc>=90?3:sc>=60?2:sc>=30?1:0;
+const t=hp<=0?'Nyawa habis! Tetap semangat, ulangi materinya ya.':sc==100?'Luar biasa! Kamu jagoan trigonometri!':sc>=60?'Bagus! Sedikit lagi sempurna.':'Ayo pelajari lagi Lab Maya, lalu coba lagi.';
+$('game').innerHTML=`<div class="card center"><h2>Hasil Akhir</h2><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+<div class="big">${sc}<small style="font-size:1.2rem">/100</small></div><p><b>Predikat: ${['Terus berlatih','Pemula','Mahir','Ahli trigonometri'][st]}</b></p><p>${t}</p><p>Nyawa tersisa: ${hearts()}</p>
+<p style="margin-top:14px"><button class="btn" onclick="start()">🔄 Main Lagi</button> <button class="btn alt" onclick="go('refleksi')">Lanjut ke refleksi</button></p></div>`}
+start();
+
+/* ===== Refleksi ===== */
+let paham=0;
+const E=[["😟","Bingung"],["😕","Kurang"],["😐","Cukup"],["🙂","Paham"],["🤩","Sangat paham"]];
+$('emo').innerHTML=E.map((e,k)=>`<button data-k="${k+1}" aria-label="${e[1]}">${e[0]}<small>${k+1}</small></button>`).join('');
+$('emo').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;paham=+b.dataset.k;[...$('emo').children].forEach(x=>x.classList.toggle('on',x===b))};
+const C=["Sisi depan, samping, dan miring","Rumus sin, cos, tan (SinDemi CosSami TanDesa)","Kebalikan: csc, sec, cot","Nilai sudut istimewa","Soal cerita sudut elevasi"];
+$('chk').innerHTML=C.map((c,k)=>`<label><input type="checkbox" value="${k}"> ${c}</label>`).join('');
+function rangkum(){
+const nm=$('nm').value.trim()||'(belum mengisi nama)';
+const cks=[...document.querySelectorAll('#chk input:checked')].map(x=>C[x.value]);
+const tg=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const k=$('kartu');k.style.display='block';
+k.innerHTML=`<h3>📘 Ringkasan Belajar: Trigonometri Dasar</h3>
+<p><b>Nama:</b> ${esc(nm)} • <b>Tanggal:</b> ${tg}</p>
+<p><b>Skor kuis:</b> ${lastScore===null?'belum bermain':lastScore+'/100'}</p>
+<p><b>Tingkat pemahaman:</b> ${paham?E[paham-1][0]+' '+paham+'/5 ('+E[paham-1][1]+')':'belum dipilih'}</p>
+<p><b>Materi dikuasai:</b></p><ul style="margin-left:20px">${cks.length?cks.map(c=>'<li>'+c+'</li>').join(''):'<li>belum ada yang dipilih</li>'}</ul>
+<p><b>Hal baru yang dipelajari:</b> ${esc($('baru').value)||'-'}</p>
+<p><b>Kesulitan:</b> ${esc($('sulit').value)||'-'}</p>
+<p class="noprint center" style="margin-top:12px">📸 Screenshot kartu ini sebagai bukti belajar, atau <button class="btn alt" onclick="window.print()">🖨️ Cetak</button></p>`;
+k.scrollIntoView({behavior:'smooth'})}
+</script>
+</body>
+</html>
