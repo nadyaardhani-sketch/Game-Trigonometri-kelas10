@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekspedisi Laut Dalam – Lab Maya Trigonometri Kelas 10</title>
+<style>
+:root{--deep:#021524;--mid:#05304f;--card:rgba(6,46,76,.82);--line:rgba(94,234,212,.35);--cy:#5eead4;--glow:#22d3ee;--yel:#ffd166;--cor:#ff7f6b;--ink:#e6f6ff;--mute:#9fc9de;--ok:#34d399;--no:#fb7185}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.55;min-height:100vh;background:linear-gradient(180deg,#0a5a85 0,#05304f 220px,#021524 900px,#010b14 100%) fixed}
+#bub{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#bub i{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(180,255,245,.5);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,0));animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(18px)}}
+header,main{position:relative;z-index:1}
+header{padding:22px 16px 0}
+.wrap{max-width:980px;margin:auto}
+h1{font-size:clamp(1.4rem,4vw,2.1rem);text-shadow:0 0 18px rgba(34,211,238,.6)}
+h1 span{color:var(--cy)}
+header p{color:var(--mute);margin:4px 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+nav button{flex:1;min-width:130px;padding:12px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(2,21,36,.55);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+nav button.on{background:var(--cy);color:#02263a;box-shadow:0 0 16px rgba(94,234,212,.6)}
+button:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+section{display:none}section.on{display:block}
+h2{color:var(--cy);margin-bottom:12px;font-size:1.5rem}
+h3{color:var(--yel);margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(0,0,0,.35);margin-bottom:16px;backdrop-filter:blur(3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid .card{margin:0}
+.goal{display:flex;gap:12px;align-items:flex-start;border-left:6px solid var(--cy)}
+.goal:nth-child(2){border-left-color:var(--yel)}.goal:nth-child(3){border-left-color:var(--cor)}
+.ico{font-size:2rem}
+.pill{display:inline-block;background:rgba(255,209,102,.15);border:1px solid var(--yel);color:var(--yel);font-weight:800;border-radius:10px;padding:2px 10px;margin:2px 0}
+table{border-collapse:collapse;width:100%;text-align:center}
+th{background:#0a4d6e;color:var(--yel)}th,td{padding:8px;border:1px solid var(--line)}
+td{background:rgba(2,21,36,.4)}
+.lab{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+svg{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+label{font-weight:700;display:block;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--cy)}
+.val{background:rgba(94,234,212,.12);border-left:4px solid var(--cy);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:.95rem}
+.val b{color:var(--yel)}
+.btn{background:var(--cor);color:#2b0a04;border:0;border-radius:14px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #b34a3a}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:var(--cy);color:#02263a;box-shadow:0 4px 0 #1f9d8d}
+.hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
+.bar{height:12px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--glow),var(--yel));box-shadow:0 0 10px var(--glow);width:0;transition:width .4s}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:14px;background:rgba(2,21,36,.5);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--cy);background:rgba(94,234,212,.15)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{background:rgba(52,211,153,.25);border-color:var(--ok);box-shadow:0 0 14px rgba(52,211,153,.6)}
+.opt.no{background:rgba(251,113,133,.25);border-color:var(--no);animation:shake .4s}
+.pop{animation:pop .6s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{40%{transform:scale(1.04)}}
+.exp{display:none;margin-top:10px;padding:12px;border-radius:12px;background:rgba(255,209,102,.12);border-left:6px solid var(--yel)}
+.center{text-align:center}
+.stars{font-size:3rem;letter-spacing:6px}
+.big{font-size:3rem;font-weight:800;color:var(--yel);text-shadow:0 0 16px rgba(255,209,102,.5)}
+.emo{display:flex;gap:8px;flex-wrap:wrap}
+.emo button{font-size:2rem;background:rgba(2,21,36,.5);border:2px solid var(--line);border-radius:14px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.emo button.on{border-color:var(--yel);background:rgba(255,209,102,.2);transform:scale(1.1)}
+.emo small{display:block;font-size:.7rem}
+textarea,input[type=text]{width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;background:rgba(2,21,36,.6);color:var(--ink)}
+.chk label{font-weight:400;margin:4px 0}
+#kartu{display:none;border:2px solid var(--yel);background:linear-gradient(160deg,rgba(6,46,76,.95),rgba(8,90,110,.9))}
+#kartu h3{margin-top:0}
+#audio{position:fixed;right:12px;bottom:12px;z-index:5;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+#audio button{background:rgba(2,21,36,.88);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#audio button[aria-pressed=true]{border-color:var(--cy);background:var(--cy);color:#02263a;box-shadow:0 0 16px rgba(94,234,212,.6)}
+@media(prefers-reduced-motion:reduce){#bub{display:none}.opt.no,.pop{animation:none}}
+@media print{body{background:#fff;color:#000}#bub,#audio,header,nav,.noprint{display:none!important}#kartu{background:#fff;color:#000;border-color:#000}#kartu h3,#kartu b{color:#000}}
+</style>
+</head>
+<body>
+<div id="bub" aria-hidden="true"></div>
+<div id="audio"><button id="bM" aria-pressed="false">🎵 Musik: Mati</button><button id="bS" aria-pressed="true">🔊 Efek: Hidup</button></div>
+<header><div class="wrap">
+<h1>🌊 Ekspedisi <span>Laut Dalam</span>: Trigonometri</h1>
+<p>Matematika Wajib • Kelas 10 • Perbandingan Trigonometri &amp; Sudut Istimewa</p>
+<nav id="nav">
+<button class="on" data-t="tujuan">🎯 Tujuan</button>
+<button data-t="materi">🔬 Materi Ajar</button>
+<button data-t="latihan">🎮 Latihan Soal</button>
+<button data-t="refleksi">📝 Refleksi</button>
+</nav></div></header>
+<main>
+
+<section id="tujuan" class="on">
+<h2>Tujuan Pembelajaran</h2>
+<p style="margin-bottom:14px">Selamat datang, penyelam! Setelah menyelesaikan ekspedisi ini, kamu akan mampu:</p>
+<div class="grid">
+<div class="card goal"><div class="ico">🛟</div><div><b>Memahami sisi segitiga siku-siku</b><br>Mengenali sisi depan, samping, dan miring terhadap sebuah sudut.</div></div>
+<div class="card goal"><div class="ico">📡</div><div><b>Menentukan enam perbandingan</b><br>Menghitung nilai sin, cos, tan, csc, sec, dan cot dari panjang sisi.</div></div>
+<div class="card goal"><div class="ico">🐚</div><div><b>Menguasai sudut istimewa</b><br>Mengingat nilai trigonometri untuk 0°, 30°, 45°, 60°, dan 90°.</div></div>
+<div class="card goal"><div class="ico">🚢</div><div><b>Menerapkan pada masalah nyata</b><br>Menghitung kedalaman laut dan jarak sonar dari sudut depresi atau elevasi.</div></div>
+</div>
+<div class="card center" style="margin-top:16px"><b>Rute ekspedisi:</b> Tujuan → Materi &amp; Lab Maya → Latihan Soal → Refleksi<br><br><button class="btn" onclick="go('materi')">🤿 Mulai menyelam</button></div>
+</section>
+
+<section id="materi">
+<h2>Materi Ajar</h2>
+<div class="card">
+<h3>1. Sisi-sisi segitiga siku-siku</h3>
+<p>Perhatikan sudut θ. <b>Sisi depan</b> berhadapan dengan θ, <b>sisi samping</b> menempel pada θ (selain sisi miring), dan <b>sisi miring</b> adalah sisi terpanjang, di depan sudut 90°. Pada sonar kapal selam, sisi miring adalah jalur pancaran sonar.</p>
+<h3>2. Tiga perbandingan utama: SinDemi, CosSami, TanDesa</h3>
+<p><span class="pill">Sin = Depan / Miring</span> <span class="pill">Cos = Samping / Miring</span> <span class="pill">Tan = Depan / Samping</span></p>
+<p style="margin-top:8px">Kebalikannya: <b>csc θ = 1/sin θ</b>, <b>sec θ = 1/cos θ</b>, <b>cot θ = 1/tan θ</b>.</p>
+</div>
+
+<div class="card"><h3>🔬 Lab Maya: Sonar Kapal Selam</h3>
+<p style="margin-bottom:8px">Kapal selam memancarkan sonar ke kapal di permukaan. Geser slider dan amati perubahannya.</p>
+<div class="lab"><div>
+<svg viewBox="0 0 420 320" id="svgT" role="img" aria-label="Segitiga siku-siku sonar kapal selam"></svg>
+<label>Sudut elevasi sonar θ: <b id="aV">40</b>°</label><input type="range" id="ang" min="15" max="75" value="40">
+<label>Panjang sisi miring (jalur sonar): <b id="hV">10</b> satuan</label><input type="range" id="hyp" min="4" max="12" step="0.5" value="10">
+</div><div id="out"></div></div></div>
+
+<div class="card"><h3>3. Tabel sudut istimewa</h3>
+<div style="overflow-x:auto"><table>
+<tr><th>Sudut</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+<tr><th>sin</th><td>0</td><td>½</td><td>½√2</td><td>½√3</td><td>1</td></tr>
+<tr><th>cos</th><td>1</td><td>½√3</td><td>½√2</td><td>½</td><td>0</td></tr>
+<tr><th>tan</th><td>0</td><td>⅓√3</td><td>1</td><td>√3</td><td>tak terdefinisi</td></tr>
+</table></div>
+<p style="margin-top:8px">💡 Trik: nilai sin naik dari 0 ke 1, sedangkan cos turun dari 1 ke 0.</p></div>
+
+<div class="card"><h3>4. Dalam kehidupan nyata: mengukur kedalaman bangkai kapal</h3>
+<p>Sebuah kapal riset berada 30 m dari bangkai kapal di dasar laut. Sonar kapal riset membidik bangkai itu dengan sudut depresi θ (sudut turun dari garis datar). Kedalaman = 30 × tan θ.</p>
+<svg viewBox="0 0 420 200" id="svgF" style="margin-top:8px" role="img" aria-label="Sudut depresi sonar ke dasar laut"></svg>
+<label>Sudut depresi: <b id="eV">35</b>°</label><input type="range" id="el" min="10" max="70" value="35">
+<div class="val" id="fOut"></div></div>
+<div class="center"><button class="btn alt" onclick="go('latihan')">Siap main kuis 🎮</button></div>
+</section>
+
+<section id="latihan">
+<h2>Latihan Soal</h2>
+<div id="game"></div>
+</section>
+
+<section id="refleksi">
+<h2>Refleksi Pembelajaran</h2>
+<div class="card noprint">
+<label style="margin-top:0">Nama kamu</label><input type="text" id="nm" placeholder="Tulis namamu">
+<label>Seberapa paham kamu sekarang?</label>
+<div class="emo" id="emo"></div>
+<label>Materi yang sudah kamu kuasai</label>
+<div class="chk" id="chk"></div>
+<label>Hal baru yang kupelajari</label><textarea id="baru" rows="2"></textarea>
+<label>Kesulitan yang kualami</label><textarea id="sulit" rows="2"></textarea>
+<p style="margin-top:12px"><button class="btn" onclick="rangkum()">Simpan / Cetak Ringkasan Refleksi</button></p>
+</div>
+<div class="card" id="kartu"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== Audio (Web Audio API, tanpa file luar) ===== */
+let AC=null,master,musicG,sfxG,mTimer=null,nextT=0,stp=0,idx=2,mOn=false,sOn=true;
+const CH=[{p:[261.63,329.63,392],b:65.41},{p:[220,261.63,329.63],b:55},{p:[174.61,220,261.63],b:43.65},{p:[196,246.94,293.66],b:49}];
+const POOL=[523.25,587.33,659.25,783.99,880,1046.5];
+function ac(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();master=AC.createGain();master.gain.value=.8;master.connect(AC.destination);
+musicG=AC.createGain();musicG.gain.value=.5;const d=AC.createDelay(1),fb=AC.createGain(),lp=AC.createBiquadFilter();d.delayTime.value=.46;fb.gain.value=.35;lp.type='lowpass';lp.frequency.value=1800;
+musicG.connect(master);musicG.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(master);
+sfxG=AC.createGain();sfxG.gain.value=.9;sfxG.connect(master)}
+if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,t,d,type,v,a,dest,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05)}
+/* Musik: akor lembut + melodi pentatonik acak yang ceria */
+function sched(){if(!AC)return;while(nextT<AC.currentTime+.5){const bar=Math.floor(stp/8)%4,s=stp%8,c=CH[bar];
+if(s==0){c.p.forEach(f=>tone(f,nextT,2.8,'sine',.05,.7,musicG));tone(c.b*2,nextT,1.4,'sine',.14,.03,musicG)}
+if(s==4)tone(c.b*2,nextT,.9,'sine',.1,.03,musicG);
+if(Math.random()<(s%2?.4:.75)){idx=Math.max(0,Math.min(5,idx+Math.floor(Math.random()*5)-2));tone(POOL[idx],nextT,.7,'triangle',.1,.02,musicG)}
+stp++;nextT+=.3125}}
+function setMusic(on){mOn=on;const b=$('bM');b.setAttribute('aria-pressed',on);b.textContent=on?'🎵 Musik: Hidup':'🎵 Musik: Mati';
+if(on){if(!ac())return;musicG.gain.setTargetAtTime(.5,AC.currentTime,.1);nextT=AC.currentTime+.1;stp=0;clearInterval(mTimer);mTimer=setInterval(sched,100)}
+else if(AC){musicG.gain.setTargetAtTime(0,AC.currentTime,.1);setTimeout(()=>{if(!mOn)clearInterval(mTimer)},600)}}
+/* Efek suara: gelembung, deru ombak, benar, salah */
+function noise(d){const n=Math.floor(AC.sampleRate*d),buf=AC.createBuffer(1,n,AC.sampleRate),a=buf.getChannelData(0);for(let k=0;k<n;k++)a[k]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=buf;return s}
+function bub(t,f,v){tone(f,t,.14,'sine',v||.25,.01,sfxG,f*2.4)}
+function sfx(n){if(!sOn||!ac())return;const t=AC.currentTime+.01;
+if(n=='click'||n=='bubble')bub(t,n=='click'?420:520,.2);
+else if(n=='good')[523.25,659.25,783.99,1046.5].forEach((f,k)=>{bub(t+k*.09,f*.6,.22);tone(f,t+k*.09,.35,'sine',.12,.01,sfxG)});
+else if(n=='bad'){tone(260,t,.4,'triangle',.28,.01,sfxG,110);bub(t+.12,200,.15)}
+else{const s=noise(2.6),lp=AC.createBiquadFilter(),g=AC.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(250,t);lp.frequency.linearRampToValueAtTime(1400,t+1.1);lp.frequency.linearRampToValueAtTime(250,t+2.5);
+g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+1.1);g.gain.linearRampToValueAtTime(.0001,t+2.5);s.connect(lp);lp.connect(g);g.connect(sfxG);s.start(t);
+if(n=='win')[523.25,659.25,783.99,1046.5,1318.5].forEach((f,k)=>{bub(t+.3+k*.12,f*.5,.2);tone(f,t+.3+k*.12,.5,'sine',.12,.01,sfxG)})}}
+function setSfx(on){sOn=on;const b=$('bS');b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 Efek: Hidup':'🔇 Efek: Mati';if(on)sfx('bubble')}
+$('bM').onclick=()=>setMusic(!mOn);$('bS').onclick=()=>setSfx(!sOn);
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+/* gelembung */
+(function(){const b=$('bub');for(let n=0;n<16;n++){const s=document.createElement('i'),z=6+Math.random()*18;
+s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;b.appendChild(s)}})();
+function go(t){sfx('click');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)}
+$('nav').onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+
+/* ===== Lab Maya ===== */
+const f=(x,n=2)=>x.toFixed(n).replace('.',',');
+const defs=`<defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#021524"/></linearGradient></defs>`;
+function lab(){
+const a=+$('ang').value,h=+$('hyp').value,r=a*Math.PI/180;
+$('aV').textContent=a;$('hV').textContent=f(h,1).replace(',0','');
+const d=h*Math.sin(r),s=h*Math.cos(r),k=22,ox=60,oy=282;
+const x2=ox+s*k,y2=oy-d*k,hs=f(h,1).replace(',0',''),mx=(ox+x2)/2-14,my=(oy+y2)/2-10;
+$('svgT').innerHTML=defs+`<rect width="420" height="320" fill="url(#gw)"/><rect width="420" height="${y2}" fill="#1e4f77"/>
+<path d="M0 ${y2} q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#a5f3fc" stroke-width="2.5"/>
+<rect y="296" width="420" height="24" fill="#3b4a45"/>
+<polygon points="${ox},${oy} ${x2},${oy} ${x2},${y2}" fill="rgba(94,234,212,.15)" stroke="#5eead4" stroke-width="3"/>
+<line x1="${ox}" y1="${oy}" x2="${x2}" y2="${y2}" stroke="#ffd166" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M${x2-14},${oy} v-14 h14" fill="none" stroke="#e6f6ff" stroke-width="2"/>
+<ellipse cx="${ox-14}" cy="${oy-5}" rx="26" ry="10" fill="#ffd166"/><rect x="${ox-20}" y="${oy-20}" width="12" height="10" rx="3" fill="#ffb703"/><circle cx="${ox-8}" cy="${oy-5}" r="3" fill="#02263a"/>
+<text x="${x2}" y="${y2-6}" text-anchor="middle" font-size="26">🚢</text>
+<path d="M${ox+40},${oy} A40 40 0 0 0 ${ox+40*Math.cos(r)},${oy-40*Math.sin(r)}" fill="none" stroke="#ff7f6b" stroke-width="3"/>
+<text x="${ox+46}" y="${oy-10}" font-size="16" font-weight="700" fill="#ff7f6b">θ</text>
+<text x="${(ox+x2)/2}" y="${oy+13}" text-anchor="middle" font-size="13" fill="#e6f6ff">Samping = ${f(s)}</text>
+<text x="${x2-6}" y="${(oy+y2)/2}" text-anchor="end" font-size="13" fill="#e6f6ff">Depan = ${f(d)}</text>
+<text x="${mx}" y="${my}" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd166" transform="rotate(${-a} ${mx} ${my})">Miring = ${hs}</text>`;
+const sn=d/h,cs=s/h,tn=d/s;
+$('out').innerHTML=`<div class="val">Sisi depan (selisih kedalaman) = h·sin θ = <b>${f(d)}</b><br>Sisi samping (jarak datar) = h·cos θ = <b>${f(s)}</b></div>
+<div class="val"><b>sin ${a}°</b> = depan/miring = ${f(d)}/${f(h)} = <b>${f(sn,3)}</b></div>
+<div class="val"><b>cos ${a}°</b> = samping/miring = ${f(s)}/${f(h)} = <b>${f(cs,3)}</b></div>
+<div class="val"><b>tan ${a}°</b> = depan/samping = ${f(d)}/${f(s)} = <b>${f(tn,3)}</b></div>
+<div class="val">csc = ${f(1/sn,3)} • sec = ${f(1/cs,3)} • cot = ${f(1/tn,3)}</div>
+<p style="font-size:.9rem">🔎 Coba ubah panjang sisi miring: nilai sin, cos, dan tan tetap sama. Ia hanya bergantung pada sudut!</p>`}
+function flag(){
+const a=+$('el').value,t=Math.tan(a*Math.PI/180),D=30*t,sc=1.8,sy=30,sx=60,wx=330,wy=sy+D*sc;
+$('eV').textContent=a;
+$('svgF').innerHTML=defs+`<rect width="420" height="200" fill="url(#gw)"/><rect width="420" height="${sy}" fill="#1e4f77"/>
+<path d="M0 ${sy} q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#a5f3fc" stroke-width="2.5"/>
+<line x1="${sx}" y1="${sy}" x2="${wx}" y2="${sy}" stroke="#e6f6ff" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="${wx}" y1="${sy}" x2="${wx}" y2="${wy}" stroke="#5eead4" stroke-width="2" stroke-dasharray="3 3"/>
+<line x1="${sx}" y1="${sy}" x2="${wx}" y2="${wy}" stroke="#ffd166" stroke-width="3"/>
+<text x="${sx}" y="${sy-2}" text-anchor="middle" font-size="26">🚢</text>
+<text x="${wx}" y="${wy+8}" text-anchor="middle" font-size="22">⚓</text>
+<path d="M${sx+45},${sy} A45 45 0 0 1 ${sx+45*Math.cos(a*Math.PI/180)},${sy+45*Math.sin(a*Math.PI/180)}" fill="none" stroke="#ff7f6b" stroke-width="3"/>
+<text x="${sx+52}" y="${sy+22}" font-size="14" fill="#ff7f6b">θ</text>
+<text x="${(sx+wx)/2}" y="${sy-5}" text-anchor="middle" font-size="12" fill="#e6f6ff">30 m</text>
+<text x="${wx-8}" y="${(sy+wy)/2}" text-anchor="end" font-size="12" fill="#5eead4">kedalaman</text>
+<rect y="192" width="420" height="8" fill="#3b4a45"/>`;
+$('fOut').innerHTML=`Kedalaman = 30 × tan ${a}° = 30 × ${f(t,3)} = <b>${f(D)} m</b><br>Jarak sonar = 30 ÷ cos ${a}° = <b>${f(30/Math.cos(a*Math.PI/180))} m</b>`}
+$('ang').onchange=$('hyp').onchange=$('el').onchange=()=>sfx('bubble');$('ang').oninput=$('hyp').oninput=lab;$('el').oninput=flag;lab();flag();
+
+/* ===== Kuis ===== */
+const Q=[
+["Sonar kapal selam menempuh 5 m (sisi miring). Selisih kedalaman (sisi depan sudut θ) = 3 m. Berapa sin θ?",["3/5","4/5","3/4","5/3"],0,"sin θ = depan/miring = 3/5."],
+["Nilai cos 60° adalah …",["½√3","½","1","½√2"],1,"Dari tabel sudut istimewa, cos 60° = ½."],
+["Nilai tan 45° adalah …",["0","½","1","√3"],2,"Pada 45°, sisi depan sama panjang dengan sisi samping, sehingga tan 45° = 1."],
+["Kapal selam bergerak 12 m mendatar (samping) sambil naik 5 m (depan). Berapa tan θ?",["5/13","12/5","5/12","12/13"],2,"tan θ = depan/samping = 5/12."],
+["Nilai sin 30° + cos 60° adalah …",["½","1","√3","0"],1,"sin 30° = ½ dan cos 60° = ½, jadi jumlahnya 1."],
+["Jika sin θ = 3/5, maka csc θ = …",["3/5","5/4","4/3","5/3"],3,"csc adalah kebalikan sin, jadi csc θ = 5/3."],
+["Kapal riset berada 8 m (datar) dari bangkai kapal. Sonar membidik dengan sudut depresi 45°. Kedalaman bangkai kapal = …",["4 m","8 m","8√3 m","16 m"],1,"Kedalaman = 8 × tan 45° = 8 × 1 = 8 m."],
+["Nilai sec 60° adalah …",["2","½","√3","2/3√3"],0,"sec 60° = 1/cos 60° = 1/½ = 2."],
+["Kapal selam menyelam lurus sepanjang 10 m dengan sudut 60° terhadap permukaan air. Kedalaman yang dicapai = …",["5 m","5√2 m","5√3 m","10√3 m"],2,"Kedalaman = 10 × sin 60° = 10 × ½√3 = 5√3 m."],
+["Nilai cot 30° adalah …",["√3","⅓√3","½","1"],0,"cot 30° = 1/tan 30° = 1/(⅓√3) = √3."]];
+let i,sc,hp,ans,lastScore=null;
+function start(){i=0;sc=0;hp=3;ans=false;show()}
+function hearts(){return '🐠'.repeat(hp)+'🫧'.repeat(3-hp)}
+function show(){
+if(hp<=0||i>=Q.length)return end();
+const q=Q[i];
+$('game').innerHTML=`<div class="card"><div class="hud"><span>Soal ${i+1}/10</span><span>⭐ Skor: ${sc}</span><span id="hr" aria-label="Nyawa">Nyawa: ${hearts()}</span></div>
+<div class="bar"><i style="width:${i*10}%"></i></div>
+<div class="q">${q[0]}</div>
+${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}
+<div class="exp" id="exp"></div>
+<p class="center" style="margin-top:12px"><button class="btn" id="nx" style="display:none">${i==9?'Lihat hasil':'Soal berikutnya'}</button></p></div>`;
+ans=false;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+$('nx').onclick=()=>{i++;show()}}
+function pick(j){
+if(ans)return;ans=true;const q=Q[i],bs=document.querySelectorAll('.opt'),ok=j==q[2];
+bs.forEach(b=>b.disabled=true);bs[q[2]].classList.add('ok');
+if(ok){sc+=10;sfx('good');bs[j].classList.add('pop')}else{sfx('bad');bs[j].classList.add('no');hp--;$('hr').textContent='Nyawa: '+hearts()}
+const e=$('exp');e.style.display='block';e.innerHTML=(ok?'✅ <b>Benar! +10 poin.</b> ':'❌ <b>Belum tepat. Nyawa berkurang.</b> ')+'<br>'+q[3];
+$('nx').style.display='inline-block';
+if(hp<=0){$('nx').textContent='Lihat hasil';$('nx').onclick=end}}
+function end(){
+lastScore=sc;sfx(hp>0&&sc>=60?'win':'wave');const st=sc>=90?3:sc>=60?2:sc>=30?1:0;
+const t=hp<=0?'Nyawa habis! Tetap semangat, pelajari Lab Maya lalu menyelam lagi.':sc==100?'Luar biasa! Kamu penguasa laut dalam trigonometri!':sc>=60?'Bagus! Sedikit lagi kamu sampai dasar samudra.':'Ayo pelajari lagi Lab Maya, lalu coba lagi.';
+$('game').innerHTML=`<div class="card center"><h2>Hasil Ekspedisi</h2><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+<div class="big">${sc}<small style="font-size:1.2rem">/100</small></div><p><b>Predikat: ${['Penyelam Latihan','Penyelam Pemula','Penyelam Mahir','Kapten Laut Dalam'][st]}</b></p><p>${t}</p><p>Nyawa tersisa: ${hearts()}</p>
+<p style="margin-top:14px"><button class="btn" onclick="sfx('click');start()">🔄 Main Lagi</button> <button class="btn alt" onclick="go('refleksi')">Lanjut ke refleksi</button></p></div>`}
+start();
+
+/* ===== Refleksi ===== */
+let paham=0;
+const E=[["😟","Bingung"],["😕","Kurang paham"],["😐","Cukup paham"],["🙂","Paham"],["🤩","Sangat paham"]];
+$('emo').innerHTML=E.map((e,k)=>`<button data-k="${k+1}" aria-label="${e[1]}">${e[0]}<small>${k+1}</small></button>`).join('');
+$('emo').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;paham=+b.dataset.k;[...$('emo').children].forEach(x=>x.classList.toggle('on',x===b))};
+const C=["Sisi depan, samping, dan miring","Rumus sin, cos, tan (SinDemi CosSami TanDesa)","Kebalikan: csc, sec, cot","Nilai sudut istimewa","Soal cerita sudut elevasi/depresi"];
+$('chk').innerHTML=C.map((c,k)=>`<label><input type="checkbox" value="${k}"> ${c}</label>`).join('');
+function rangkum(){
+const nm=$('nm').value.trim()||'(belum mengisi nama)';
+const cks=[...document.querySelectorAll('#chk input:checked')].map(x=>C[x.value]);
+const tg=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const k=$('kartu');k.style.display='block';
+k.innerHTML=`<h3>🌊 Logbook Penyelaman: Trigonometri Dasar</h3>
+<p><b>Nama:</b> ${esc(nm)} • <b>Tanggal:</b> ${tg}</p>
+<p><b>Skor kuis:</b> ${lastScore===null?'belum bermain':lastScore+'/100'}</p>
+<p><b>Tingkat pemahaman:</b> ${paham?E[paham-1][0]+' '+paham+'/5 ('+E[paham-1][1]+')':'belum dipilih'}</p>
+<p><b>Materi dikuasai:</b></p><ul style="margin-left:20px">${cks.length?cks.map(c=>'<li>'+c+'</li>').join(''):'<li>belum ada yang dipilih</li>'}</ul>
+<p><b>Hal baru yang dipelajari:</b> ${esc($('baru').value)||'-'}</p>
+<p><b>Kesulitan:</b> ${esc($('sulit').value)||'-'}</p>
+<p class="noprint center" style="margin-top:12px">📸 Screenshot kartu ini sebagai bukti belajar, atau <button class="btn alt" onclick="window.print()">🖨️ Cetak</button></p>`;
+sfx('good');k.scrollIntoView({behavior:'smooth'})}
+</script>
+</body>
+</html>
